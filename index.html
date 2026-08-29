@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#06231f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Banco Meridia</title>
+<meta name="application-name" content="Banco Meridia">
+<meta name="apple-mobile-web-app-title" content="Meridia">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<link rel="shortcut icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="apple-touch-icon-precomposed" sizes="180x180" href="apple-touch-icon.png">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
+:root{
+  --green:#0b3d33; --green-d:#06231f; --green-l:#12564a;
+  --gold:#c8a24a; --gold-l:#e2c078;
+  --bg:#f4f6f5; --card:#ffffff; --txt:#0f1a18; --mut:#6b7d79;
+  --line:#e3e9e7; --pos:#12805c; --neg:#c2453c;
+  --sh:0 2px 14px rgba(11,61,51,.07);
+}
+html,body{height:100%}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;
+  background:var(--green-d);color:var(--txt);overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+}
+#phone{
+  position:relative;width:100%;max-width:440px;height:100dvh;max-height:940px;
+  background:var(--bg);overflow:hidden;display:flex;flex-direction:column;
+}
+@media(min-width:520px){#phone{border-radius:34px;box-shadow:0 30px 90px rgba(0,0,0,.6);height:92dvh}}
+.hide{display:none!important}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,select{font:inherit;color:inherit}
+
+/* ---------- SPLASH ---------- */
+#splash{position:absolute;inset:0;z-index:60;background:linear-gradient(165deg,#0b3d33,#06231f 70%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px}
+.logo-m{width:78px;height:78px;animation:pop .7s cubic-bezier(.2,1.3,.4,1)}
+@keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+.brand{color:#fff;font-size:26px;letter-spacing:6px;font-weight:300;text-transform:uppercase}
+.brand b{font-weight:700;letter-spacing:4px}
+.bar{width:150px;height:3px;border-radius:3px;background:rgba(255,255,255,.15);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .25s linear}
+.splash-foot{position:absolute;bottom:34px;color:rgba(255,255,255,.4);font-size:11px;letter-spacing:1px;text-align:center;line-height:1.7}
+
+/* ---------- LOGIN / HUELLA ---------- */
+#lock{position:absolute;inset:0;z-index:55;background:linear-gradient(165deg,#0b3d33,#06231f 70%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px;color:#fff}
+.avatar{width:72px;height:72px;border-radius:50%;background:linear-gradient(140deg,var(--gold),#8e6f24);
+  display:grid;place-items:center;font-size:24px;font-weight:600;color:#06231f;margin-bottom:14px}
+#lock h2{font-weight:500;font-size:20px}
+#lock .sub{color:rgba(255,255,255,.55);font-size:13px;margin-top:4px}
+.fp-wrap{margin-top:48px;display:flex;flex-direction:column;align-items:center;gap:16px}
+.fp{width:112px;height:112px;border-radius:50%;border:2px solid rgba(200,162,74,.35);
+  display:grid;place-items:center;position:relative;transition:.2s}
+.fp svg{width:62px;height:62px;stroke:var(--gold);fill:none;stroke-width:5;stroke-linecap:round;
+  stroke-dasharray:120;stroke-dashoffset:0}
+.fp.scan{border-color:var(--gold);box-shadow:0 0 0 8px rgba(200,162,74,.08)}
+.fp.scan svg{animation:fpscan 1s linear infinite}
+@keyframes fpscan{0%{opacity:.35}50%{opacity:1}100%{opacity:.35}}
+.fp.ok{border-color:#2ecC9b;box-shadow:0 0 0 10px rgba(46,204,155,.12)}
+.fp.ok svg{stroke:#2ecc9b}
+.fp-txt{font-size:13px;color:rgba(255,255,255,.6);min-height:18px}
+.lock-alt{position:absolute;bottom:38px;font-size:13px;color:rgba(255,255,255,.45)}
+
+/* ---------- HEADER ---------- */
+header{background:linear-gradient(160deg,#0b3d33,#0e4a3e);color:#fff;padding:calc(env(safe-area-inset-top) + 16px) 18px 18px;
+  display:flex;align-items:center;gap:12px;flex:0 0 auto}
+header .av{width:38px;height:38px;border-radius:50%;background:linear-gradient(140deg,var(--gold),#8e6f24);
+  display:grid;place-items:center;font-size:14px;font-weight:700;color:#06231f}
+header .hi{font-size:12px;color:rgba(255,255,255,.6)}
+header .nm{font-size:15px;font-weight:600}
+header .icons{margin-left:auto;display:flex;gap:16px}
+header .icons button{width:22px;height:22px;position:relative}
+header svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:1.7}
+.dot{position:absolute;top:-1px;right:-1px;width:8px;height:8px;background:var(--gold);border-radius:50%}
+
+/* ---------- SCROLL AREA ---------- */
+main{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding-bottom:96px}
+.pg{padding:16px 16px 0;animation:fade .25s}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+h3.sec{font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:var(--mut);margin:22px 4px 10px;font-weight:700}
+h3.sec:first-child{margin-top:6px}
+
+/* ---------- CARDS ---------- */
+.card{background:var(--card);border-radius:16px;box-shadow:var(--sh);padding:16px;margin-bottom:12px}
+.acc{cursor:pointer;transition:.15s}
+.acc:active{transform:scale(.985)}
+.acc .top{display:flex;align-items:center;gap:10px}
+.pill{width:36px;height:36px;border-radius:11px;background:#eaf2ef;display:grid;place-items:center;flex:0 0 auto}
+.pill svg{width:19px;height:19px;stroke:var(--green);fill:none;stroke-width:1.8}
+.acc .t1{font-size:14px;font-weight:600}
+.acc .t2{font-size:12px;color:var(--mut);letter-spacing:.6px;font-variant-numeric:tabular-nums}
+.amt{margin-left:auto;text-align:right}
+.amt .b{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
+.amt .s{font-size:11px;color:var(--mut)}
+.big{background:linear-gradient(155deg,#0b3d33,#12564a);color:#fff;border-radius:20px;padding:20px;box-shadow:0 8px 24px rgba(11,61,51,.25)}
+.big .lbl{font-size:12px;color:rgba(255,255,255,.6);letter-spacing:.5px}
+.big .val{font-size:34px;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums}
+.big .iban{font-size:12px;color:rgba(255,255,255,.55);letter-spacing:1.6px;margin-top:8px;font-variant-numeric:tabular-nums}
+.big .row{display:flex;gap:10px;margin-top:16px}
+.big .row button{flex:1;background:rgba(255,255,255,.12);border-radius:11px;padding:10px 0;font-size:12.5px;font-weight:600;
+  display:flex;flex-direction:column;align-items:center;gap:5px;color:#fff}
+.big .row svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:1.8}
+
+/* ---------- QUICK ACTIONS ---------- */
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 4px}
+.quick button{background:var(--card);border-radius:14px;padding:12px 4px;box-shadow:var(--sh);
+  display:flex;flex-direction:column;align-items:center;gap:7px;font-size:10.5px;font-weight:600;color:var(--txt);line-height:1.2;text-align:center}
+.quick svg{width:21px;height:21px;stroke:var(--green);fill:none;stroke-width:1.8}
+.quick button:active{background:#eef4f2}
+
+/* ---------- LIST ---------- */
+.lst{background:var(--card);border-radius:16px;box-shadow:var(--sh);overflow:hidden}
+.it{display:flex;align-items:center;gap:12px;padding:13px 15px;border-bottom:1px solid var(--line)}
+.it:last-child{border:0}
+.it:active{background:#f7faf9}
+.ico{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:15px;flex:0 0 auto;background:#eef2f1}
+.it .n{font-size:14px;font-weight:600;line-height:1.25}
+.it .d{font-size:11.5px;color:var(--mut);margin-top:2px}
+.it .v{margin-left:auto;font-size:14.5px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pos{color:var(--pos)}.neg{color:var(--txt)}
+.daydiv{padding:14px 6px 6px;font-size:11.5px;font-weight:700;color:var(--mut);text-transform:capitalize}
+.chev{width:16px;height:16px;stroke:#b9c6c3;fill:none;stroke-width:2;margin-left:auto;flex:0 0 auto}
+
+/* ---------- CRYPTO ---------- */
+.crow{display:flex;align-items:center;gap:12px;padding:13px 15px;border-bottom:1px solid var(--line)}
+.crow:last-child{border:0}
+.cico{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:12px;flex:0 0 auto}
+.spark{width:56px;height:26px;flex:0 0 auto}
+.chg{font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
+.up{color:var(--pos)}.down{color:var(--neg)}
+.tabs{display:flex;background:#e8edec;border-radius:12px;padding:3px;margin:4px 0 14px}
+.tabs button{flex:1;padding:8px 0;font-size:13px;font-weight:600;border-radius:9px;color:var(--mut)}
+.tabs button.on{background:#fff;color:var(--txt);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.live{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;color:var(--mut);font-weight:600}
+.live i{width:7px;height:7px;border-radius:50%;background:#2ecc9b;animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+
+/* ---------- PRODUCTS ---------- */
+.prod{display:flex;gap:12px;align-items:flex-start;padding:15px;border-bottom:1px solid var(--line)}
+.prod:last-child{border:0}
+.prod .n{font-size:14px;font-weight:700}
+.prod .d{font-size:12px;color:var(--mut);margin-top:3px;line-height:1.45}
+.tag{display:inline-block;margin-top:8px;font-size:10.5px;font-weight:700;padding:4px 8px;border-radius:6px;background:#eaf2ef;color:var(--green)}
+.btn{background:var(--green);color:#fff;border-radius:12px;padding:14px;font-size:15px;font-weight:700;width:100%;text-align:center}
+.btn:active{opacity:.85}
+.btn.gold{background:var(--gold);color:#2a1f06}
+.btn.out{background:#fff;color:var(--green);border:1.5px solid var(--line)}
+.btn.red{background:var(--neg)}
+.btn[disabled]{opacity:.4}
+
+/* ---------- NAV ---------- */
+nav{position:absolute;bottom:0;left:0;right:0;background:rgba(255,255,255,.97);backdrop-filter:blur(12px);
+  border-top:1px solid var(--line);display:flex;padding:8px 4px calc(env(safe-area-inset-bottom) + 8px);z-index:20}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;font-weight:600;color:#9aa8a5;padding:4px 0}
+nav svg{width:23px;height:23px;stroke:#9aa8a5;fill:none;stroke-width:1.7}
+nav button.on{color:var(--green)}nav button.on svg{stroke:var(--green)}
+
+/* ---------- SHEET / MODAL ---------- */
+#scrim{position:absolute;inset:0;background:rgba(6,20,17,.5);z-index:30;opacity:0;pointer-events:none;transition:.25s}
+#scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:40;background:var(--bg);border-radius:22px 22px 0 0;
+  transform:translateY(101%);transition:transform .3s cubic-bezier(.3,.9,.3,1);max-height:94%;display:flex;flex-direction:column}
+.sheet.on{transform:none}
+.grab{width:38px;height:4px;border-radius:4px;background:#d3dcda;margin:9px auto 0;flex:0 0 auto}
+.sh-head{padding:12px 18px 8px;font-size:17px;font-weight:700;flex:0 0 auto}
+.sh-body{padding:0 18px calc(env(safe-area-inset-bottom) + 18px);overflow-y:auto}
+label.f{display:block;font-size:11.5px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.7px;margin:14px 4px 6px}
+.inp{width:100%;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;font-size:15px;outline:none}
+.inp:focus{border-color:var(--green)}
+.amtin{font-size:30px;font-weight:700;text-align:center;padding:16px;font-variant-numeric:tabular-nums}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chips button{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:8px 14px;font-size:13px;font-weight:600}
+.chips button.on{border-color:var(--green);background:#eaf2ef;color:var(--green)}
+.kv{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
+.kv:last-child{border:0}.kv span:first-child{color:var(--mut)}.kv span:last-child{font-weight:600;text-align:right;max-width:60%}
+.note{font-size:11.5px;color:var(--mut);line-height:1.5;margin-top:14px;text-align:center}
+
+/* ---------- CONFIRM / TOAST ---------- */
+#confirm{position:absolute;inset:0;z-index:70;background:rgba(6,20,17,.55);display:none;align-items:flex-end;justify-content:center}
+#confirm.on{display:flex}
+#confirm .box{background:var(--bg);width:100%;border-radius:22px 22px 0 0;padding:22px 20px calc(env(safe-area-inset-bottom) + 20px);
+  animation:up .28s cubic-bezier(.3,.9,.3,1)}
+@keyframes up{from{transform:translateY(100%)}to{transform:none}}
+#confirm h4{font-size:18px;font-weight:700;margin-bottom:4px}
+#confirm p{font-size:13.5px;color:var(--mut);line-height:1.5}
+.mini-fp{width:78px;height:78px;border-radius:50%;border:2px solid rgba(11,61,51,.18);margin:18px auto 8px;display:grid;place-items:center}
+.mini-fp svg{width:42px;height:42px;stroke:var(--green);fill:none;stroke-width:5;stroke-linecap:round}
+.mini-fp.scan{border-color:var(--green);animation:blink .9s infinite}
+#done{position:absolute;inset:0;z-index:80;background:linear-gradient(165deg,#0b3d33,#06231f);display:none;
+  flex-direction:column;align-items:center;justify-content:center;color:#fff;padding:30px;text-align:center;gap:8px}
+#done.on{display:flex}
+.check{width:92px;height:92px;border-radius:50%;background:rgba(46,204,155,.14);display:grid;place-items:center;margin-bottom:14px}
+.check svg{width:46px;height:46px;stroke:#2ecc9b;fill:none;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:60;stroke-dashoffset:60;animation:draw .5s .1s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+#done h4{font-size:21px;font-weight:600}
+#done p{color:rgba(255,255,255,.6);font-size:14px}
+#toast{position:absolute;left:50%;bottom:110px;transform:translate(-50%,20px);background:#0f1a18;color:#fff;
+  padding:11px 18px;border-radius:24px;font-size:13px;z-index:90;opacity:0;transition:.25s;pointer-events:none;max-width:88%;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.atm-code{font-size:38px;font-weight:800;letter-spacing:9px;text-align:center;color:var(--green);
+  font-variant-numeric:tabular-nums;background:#fff;border-radius:14px;padding:20px;box-shadow:var(--sh)}
+.bankcard{background:linear-gradient(125deg,#0b3d33,#12564a 55%,#0b3d33);border-radius:16px;padding:18px;color:#fff;box-shadow:0 8px 22px rgba(11,61,51,.28);position:relative;overflow:hidden}
+.bankcard:after{content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:rgba(200,162,74,.14)}
+.bankcard .num{font-size:17px;letter-spacing:3px;margin-top:26px;font-variant-numeric:tabular-nums}
+.bankcard .ft{display:flex;justify-content:space-between;align-items:flex-end;margin-top:16px;font-size:11px;color:rgba(255,255,255,.7)}
+.chip{width:34px;height:25px;border-radius:5px;background:linear-gradient(140deg,var(--gold-l),#8e6f24)}
+.barchart{display:flex;align-items:flex-end;gap:7px;height:110px;padding:0 2px}
+.barchart div{flex:1;background:linear-gradient(180deg,#12564a,#0b3d33);border-radius:5px 5px 0 0;position:relative}
+.barchart div span{position:absolute;bottom:-19px;left:0;right:0;text-align:center;font-size:9.5px;color:var(--mut)}
+</style>
+</head>
+<body>
+<div id="phone">
+
+  <!-- SPLASH -->
+  <div id="splash">
+    <svg class="logo-m" viewBox="0 0 100 100"><rect width="100" height="100" rx="24" fill="rgba(255,255,255,.06)"/><path d="M22 72V30l28 22 28-22v42" stroke="#c8a24a" stroke-width="8" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <div class="brand">Banco <b>Meridia</b></div>
+    <div class="bar"><i id="barfill"></i></div>
+    <div class="splash-foot">Entidad simulada · Demo sin valor real<br>Ningún dato es real · v4.2.1</div>
+  </div>
+
+  <!-- LOCK -->
+  <div id="lock" class="hide">
+    <div class="avatar">NC</div>
+    <h2>Hola, Nicolás</h2>
+    <div class="sub">Nicolás Carlos · ****1525</div>
+    <div class="fp-wrap">
+      <div class="fp" id="fp">
+        <svg viewBox="0 0 100 100"><path d="M50 20c-16 0-29 13-29 29v14M35 78c3-8 4-15 4-24a11 11 0 0122 0c0 14-2 22-5 30M50 34a15 15 0 00-15 15M65 72c2-9 3-16 3-23a18 18 0 00-9-16M79 55c0-16-13-29-29-29-6 0-11 2-16 5"/></svg>
+      </div>
+      <div class="fp-txt" id="fptxt">Toca para identificarte con tu huella</div>
+    </div>
+    <div class="lock-alt">Usar clave de acceso</div>
+  </div>
+
+  <header id="hdr" class="hide">
+    <div class="av">NC</div>
+    <div><div class="hi">Buenos días</div><div class="nm">Nicolás Carlos</div></div>
+    <div class="icons">
+      <button onclick="toast('No tienes notificaciones nuevas')"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 01-3.4 0"/></svg><i class="dot"></i></button>
+      <button onclick="go('perfil')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.6 1.6 0 00-2.7 1.1V21a2 2 0 11-4 0v-.1A1.6 1.6 0 006.5 19l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.6 1.6 0 00-1.1-2.7H2a2 2 0 110-4h.1A1.6 1.6 0 003.6 6.5l-.1-.1a2 2 0 112.8-2.8l.1.1a1.6 1.6 0 002.7-1.1V2a2 2 0 114 0v.1A1.6 1.6 0 0017.5 5l.1-.1a2 2 0 112.8 2.8l-.1.1a1.6 1.6 0 001.1 2.7H22a2 2 0 110 4h-.1a1.6 1.6 0 00-1.5 1z"/></svg></button>
+    </div>
+  </header>
+
+  <main id="main" class="hide"><div id="view"></div></main>
+
+  <nav id="nav" class="hide">
+    <button data-t="home" class="on"><svg viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v10a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><path d="M9 22V12h6v10"/></svg>Inicio</button>
+    <button data-t="mov"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg>Movimientos</button>
+    <button data-t="env"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Enviar</button>
+    <button data-t="inv"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>Inversión</button>
+    <button data-t="mas"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>Más</button>
+  </nav>
+
+  <div id="scrim" onclick="closeSheet()"></div>
+  <div class="sheet" id="sheet"><div class="grab"></div><div class="sh-head" id="shTitle"></div><div class="sh-body" id="shBody"></div></div>
+
+  <div id="confirm"><div class="box" id="cfBox"></div></div>
+  <div id="done"></div>
+  <div id="toast"></div>
+</div>
+
+<script>
+/* =========================================================
+   BANCO MERIDIA — simulación. Ningún dato es real.
+   ========================================================= */
+const NF = new Intl.NumberFormat('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2});
+const eur = n => NF.format(n)+' €';
+const eur0 = n => new Intl.NumberFormat('es-ES',{maximumFractionDigits:0}).format(n)+' €';
+const KEY='meridia_v1';
+const IBAN='ES29 4105 0038 71 0072 1525';
+const IBAN_MASK='ES29 4105 **** **** 1525';
+
+/* ---------- ESTADO ---------- */
+let S = load() || seed();
+
+function seed(){
+  const st = {
+    user:'Nicolás Carlos',
+    cuenta:{nombre:'Cuenta Meridia Nómina', iban:IBAN, saldo:0},
+    ahorro:{nombre:'Cuenta Ahorro Meridia', iban:'ES71 4105 0038 71 0091 4402', saldo:4820.00, tae:2.15},
+    tarjeta:{num:'4571 88** **** 1525', tipo:'Visa Débito Meridia', cad:'09/29', gastoMes:0, limite:2500},
+    cripto:{}, mov:[], crInit:false, ordenes:[]
+  };
+  st.mov = genMovs(st);
+  st.cuenta.saldo = +(st.mov.reduce((a,m)=>a+m.imp,0)).toFixed(2);
+  // holdings iniciales (cantidad de moneda, precio medio se calcula al cargar precios)
+  st.cripto = {
+    bitcoin:{qty:0.0412, invertido:3180},
+    ethereum:{qty:0.845, invertido:2050},
+    solana:{qty:11.4, invertido:1420},
+    cardano:{qty:1250, invertido:640}
+  };
+  return st;
+}
+
+/* ---------- GENERADOR DE MOVIMIENTOS (≈14 meses de historia) ---------- */
+function genMovs(st){
+  const M=[]; const hoy=new Date(); let id=1;
+  const push=(d,n,c,imp,cat)=>M.push({id:id++,f:d.toISOString(),n,c,imp:+imp.toFixed(2),cat});
+  const R=(a,b)=>a+Math.random()*(b-a);
+  const pick=a=>a[Math.floor(Math.random()*a.length)];
+
+  const start=new Date(hoy); start.setMonth(start.getMonth()-14); start.setDate(1);
+  // apertura
+  push(new Date(start),'Ingreso inicial de apertura','Transferencia recibida',1200,'ingreso');
+
+  const superm=['Mercadona','Lidl','Carrefour Express','Alcampo','Consum','Dia'];
+  const rest=['Bar La Tasca','Telepizza','Burger House','Cafetería Nuria','Restaurante El Puerto','Glovo','Just Eat'];
+  const tiendas=['Amazon Marketplace','Zara','Decathlon','MediaMarkt','Primark','El Corte Inglés','AliExpress'];
+  const ocio=['Netflix','Spotify Premium','Cines Yelmo','Steam Games','HBO Max','PlayStation Store'];
+  const trans=['Repsol E.S.','Cepsa','Renfe Cercanías','EMT Bus','Uber','Cabify','BlaBlaCar'];
+
+  const d=new Date(start);
+  while(d < hoy){
+    const y=d.getFullYear(), m=d.getMonth();
+    const day=(n,h=10)=>{const x=new Date(y,m,Math.min(n,new Date(y,m+1,0).getDate()),h,Math.floor(R(0,59))); return x;};
+
+    // NÓMINA (día 28-30)
+    if(day(28) < hoy){
+      let nom = 1935 + Math.round(R(-40,55));
+      if(m===5||m===11) nom += 1180; // pagas extra
+      push(day(28,8),'NÓMINA TECNOSUR SISTEMAS SL','Abono nómina mensual',nom,'nomina');
+    }
+    // alquiler
+    if(day(3) < hoy) push(day(3,7),'Alquiler vivienda C/ Serrano','Transferencia periódica',-720,'vivienda');
+    // suministros
+    if(day(9) < hoy) push(day(9),'Iberdrola Clientes','Recibo luz',-R(48,96),'suministros');
+    if(day(12) < hoy) push(day(12),'Aguas Municipales','Recibo agua',-R(18,34),'suministros');
+    if(day(14) < hoy) push(day(14),'Movistar Fusión','Recibo móvil + fibra',-R(45,52),'suministros');
+    if(day(5) < hoy) push(day(5),'Seguros Adeslas','Seguro salud',-R(41,44),'seguros');
+    if(day(18) < hoy) push(day(18),'Gimnasio VivaGym','Cuota mensual',-29.99,'ocio');
+    // suscripciones
+    if(day(7) < hoy) push(day(7),'Netflix','Suscripción',-13.99,'ocio');
+    if(day(21) < hoy) push(day(21),'Spotify Premium','Suscripción',-11.99,'ocio');
+    // ahorro automático
+    if(day(29) < hoy) push(day(29,9),'Traspaso a Cuenta Ahorro','Ahorro automático',-250,'ahorro');
+    // compras del mes
+    const nc = 16+Math.floor(R(0,10));
+    for(let i=0;i<nc;i++){
+      const dd=day(1+Math.floor(R(0,27)),Math.floor(R(9,22)));
+      if(dd>=hoy) continue;
+      const r=Math.random();
+      if(r<.34) push(dd,pick(superm),'Compra con tarjeta',-R(9,78),'super');
+      else if(r<.56) push(dd,pick(rest),'Compra con tarjeta',-R(6,42),'rest');
+      else if(r<.72) push(dd,pick(tiendas),'Compra con tarjeta',-R(11,145),'compras');
+      else if(r<.84) push(dd,pick(trans),'Compra con tarjeta',-R(8,68),'transporte');
+      else if(r<.92) push(dd,pick(ocio),'Compra con tarjeta',-R(7,38),'ocio');
+      else push(dd,'Retirada efectivo cajero Meridia','Cajero automático',-pick([20,40,50,60,100]),'cajero');
+    }
+    // bizums
+    const nb=1+Math.floor(R(0,4));
+    const gente=['Laura M.','Javi R.','Sergio P.','Marta G.','Álvaro S.','Cristina D.','Rubén A.'];
+    for(let i=0;i<nb;i++){
+      const dd=day(1+Math.floor(R(0,27)),Math.floor(R(11,23)));
+      if(dd>=hoy) continue;
+      const inb=Math.random()<.45;
+      push(dd,'Bizum '+(inb?'recibido de ':'enviado a ')+pick(gente),inb?'Bizum recibido':'Bizum enviado',(inb?1:-1)*R(5,60),'bizum');
+    }
+    // ingresos extra ocasionales
+    if(Math.random()<.28) push(day(1+Math.floor(R(0,27))),'Transferencia recibida · Proyecto freelance','Ingreso',R(180,620),'ingreso');
+    d.setMonth(d.getMonth()+1);
+  }
+  M.sort((a,b)=> new Date(a.f)-new Date(b.f));
+  // ajuste para dejar el saldo ~10.4k
+  const suma=M.reduce((a,x)=>a+x.imp,0);
+  const objetivo = 10380 + Math.round(Math.random()*260);
+  M[0].imp = +(M[0].imp + (objetivo - suma)).toFixed(2);
+  if(M[0].imp<0){ M[0].imp=1200; }
+  M.sort((a,b)=> new Date(b.f)-new Date(a.f));
+  return M;
+}
+
+function save(){ localStorage.setItem(KEY, JSON.stringify(S)); }
+function load(){ try{ const r=localStorage.getItem(KEY); return r?JSON.parse(r):null }catch(e){ return null } }
+function reset(){ localStorage.removeItem(KEY); location.reload(); }
+
+/* ---------- MERCADO CRIPTO (precio real vía CoinGecko, fallback simulado) ---------- */
+const COINS=[
+  {id:'bitcoin',  s:'BTC', n:'Bitcoin',  c:'#f7931a', base:64000},
+  {id:'ethereum', s:'ETH', n:'Ethereum', c:'#627eea', base:3100},
+  {id:'solana',   s:'SOL', n:'Solana',   c:'#14f195', base:145},
+  {id:'cardano',  s:'ADA', n:'Cardano',  c:'#0033ad', base:0.45},
+  {id:'ripple',   s:'XRP', n:'XRP',      c:'#23292f', base:0.58},
+  {id:'dogecoin', s:'DOGE',n:'Dogecoin', c:'#c2a633', base:0.14},
+];
+let PX={}, LIVE=false, HIST={};
+
+async function fetchPrices(){
+  const ids=COINS.map(c=>c.id).join(',');
+  try{
+    const r=await fetch(`https://api.coingecko.com/api/v3/simple/price?ids=${ids}&vs_currencies=eur&include_24hr_change=true`,{cache:'no-store'});
+    if(!r.ok) throw 0;
+    const j=await r.json();
+    COINS.forEach(c=>{ if(j[c.id]) PX[c.id]={p:j[c.id].eur, ch:j[c.id].eur_24h_change||0}; });
+    LIVE=true;
+  }catch(e){
+    LIVE=false;
+    COINS.forEach(c=>{
+      if(!PX[c.id]) PX[c.id]={p:c.base*(1+(Math.random()-.5)*.06), ch:(Math.random()-.45)*7};
+      else{ const d=(Math.random()-.5)*.004; PX[c.id].p*= (1+d); PX[c.id].ch += d*100; }
+    });
+  }
+  COINS.forEach(c=>{ (HIST[c.id]=HIST[c.id]||[]).push(PX[c.id].p); if(HIST[c.id].length>40) HIST[c.id].shift(); });
+  if(['inv','home'].includes(TAB)) render();
+}
+function seedHist(){ COINS.forEach(c=>{ let p=(PX[c.id]?.p)||c.base, arr=[]; for(let i=0;i<30;i++){ p*=1+(Math.random()-.5)*.02; arr.push(p);} HIST[c.id]=arr; }); }
+
+const px = id => PX[id]?.p || COINS.find(c=>c.id===id).base;
+const holdVal = () => Object.entries(S.cripto).reduce((a,[id,h])=>a+h.qty*px(id),0);
+const invTotal = () => Object.values(S.cripto).reduce((a,h)=>a+h.invertido,0);
+
+/* ---------- HELPERS UI ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]));
+function toast(t){ const e=$('#toast'); e.textContent=t; e.classList.add('on'); clearTimeout(e._t); e._t=setTimeout(()=>e.classList.remove('on'),2400); }
+function fdate(iso){ return new Date(iso).toLocaleDateString('es-ES',{day:'2-digit',month:'short',year:'numeric'}); }
+function fday(iso){ const d=new Date(iso), h=new Date(); const s=x=>x.toDateString();
+  if(s(d)===s(h)) return 'Hoy'; const y=new Date(h); y.setDate(y.getDate()-1);
+  if(s(d)===s(y)) return 'Ayer';
+  return d.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'}); }
+const EMO={nomina:'💼',ingreso:'📥',vivienda:'🏠',suministros:'💡',seguros:'🛡️',ocio:'🎬',super:'🛒',rest:'🍽️',compras:'🛍️',transporte:'⛽',cajero:'🏧',bizum:'📲',ahorro:'🐖',cripto:'₿',transfer:'↗️'};
+
+function sheet(title, html){ $('#shTitle').textContent=title; $('#shBody').innerHTML=html; $('#sheet').classList.add('on'); $('#scrim').classList.add('on'); }
+function closeSheet(){ $('#sheet').classList.remove('on'); $('#scrim').classList.remove('on'); }
+
+/* confirmación con huella */
+function confirmOp({titulo,detalle,importe,onOk}){
+  $('#cfBox').innerHTML=`
+    <h4>${esc(titulo)}</h4>
+    <p>${detalle}</p>
+    ${importe!=null?`<div style="text-align:center;font-size:32px;font-weight:800;margin:16px 0 2px">${eur(importe)}</div>`:''}
+    <div class="mini-fp" id="mfp"><svg viewBox="0 0 100 100"><path d="M50 20c-16 0-29 13-29 29v14M35 78c3-8 4-15 4-24a11 11 0 0122 0c0 14-2 22-5 30M50 34a15 15 0 00-15 15M65 72c2-9 3-16 3-23a18 18 0 00-9-16M79 55c0-16-13-29-29-29-6 0-11 2-16 5"/></svg></div>
+    <p style="text-align:center;font-size:12.5px" id="mfptxt">Confirma con tu huella</p>
+    <div style="display:flex;gap:10px;margin-top:18px">
+      <button class="btn out" onclick="$('#confirm').classList.remove('on')">Cancelar</button>
+      <button class="btn" id="cfok">Confirmar</button>
+    </div>`;
+  $('#confirm').classList.add('on');
+  const run=()=>{ $('#mfp').classList.add('scan'); $('#mfptxt').textContent='Verificando huella…';
+    setTimeout(()=>{ $('#confirm').classList.remove('on'); onOk(); },1000); };
+  $('#cfok').onclick=run; $('#mfp').onclick=run;
+}
+function success(t,s,after){
+  $('#done').innerHTML=`<div class="check"><svg viewBox="0 0 60 60"><path d="M14 31l11 11 22-24"/></svg></div>
+    <h4>${esc(t)}</h4><p>${s}</p>
+    <button class="btn gold" style="max-width:240px;margin-top:26px" onclick="$('#done').classList.remove('on');${after||''}">Continuar</button>`;
+  $('#done').classList.add('on');
+  if(navigator.vibrate) navigator.vibrate([12,60,12]);
+}
+
+/* añadir movimiento */
+function addMov(n,c,imp,cat){
+  S.mov.unshift({id:Date.now(),f:new Date().toISOString(),n,c,imp:+imp.toFixed(2),cat});
+  S.cuenta.saldo=+(S.cuenta.saldo+imp).toFixed(2); save();
+}
+
+/* ---------- RENDER ---------- */
+let TAB='home';
+function go(t){ if(t==='perfil'){ TAB='mas'; } else TAB=t;
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===TAB));
+  $('#main').scrollTop=0; render(); }
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.t));
+
+function render(){ $('#view').innerHTML = ({home:vHome,mov:vMov,env:vEnv,inv:vInv,mas:vMas}[TAB])(); }
+
+/* --- HOME --- */
+function vHome(){
+  const total=S.cuenta.saldo+S.ahorro.saldo+holdVal();
+  const ult=S.mov.slice(0,6);
+  return `<div class="pg">
+    <div class="big">
+      <div class="lbl">Cuenta Meridia Nómina</div>
+      <div class="val">${eur(S.cuenta.saldo)}</div>
+      <div class="iban">${IBAN_MASK}</div>
+      <div class="row">
+        <button onclick="go('env')">${I.send}Enviar</button>
+        <button onclick="opBizum()">${I.phone}Bizum</button>
+        <button onclick="opCajero()">${I.atm}Cajero</button>
+        <button onclick="verIban()">${I.copy}IBAN</button>
+      </div>
+    </div>
+
+    <div class="quick">
+      <button onclick="go('inv')">${I.chart}Broker cripto</button>
+      <button onclick="opTraspaso()">${I.pig}Ahorro</button>
+      <button onclick="verTarjeta()">${I.card}Tarjetas</button>
+      <button onclick="go('mas')">${I.grid}Productos</button>
+    </div>
+
+    <h3 class="sec">Tus cuentas</h3>
+    <div class="card acc" onclick="go('mov')"><div class="top">
+      <div class="pill">${I.bank}</div>
+      <div><div class="t1">Cuenta Meridia Nómina</div><div class="t2">${IBAN_MASK}</div></div>
+      <div class="amt"><div class="b">${eur(S.cuenta.saldo)}</div><div class="s">Disponible</div></div></div></div>
+
+    <div class="card acc" onclick="opTraspaso()"><div class="top">
+      <div class="pill">${I.pig}</div>
+      <div><div class="t1">${S.ahorro.nombre}</div><div class="t2">${S.ahorro.tae}% TAE · remunerada</div></div>
+      <div class="amt"><div class="b">${eur(S.ahorro.saldo)}</div><div class="s">Ahorrado</div></div></div></div>
+
+    <h3 class="sec">Inversión</h3>
+    <div class="card acc" onclick="go('inv')"><div class="top">
+      <div class="pill">${I.chart}</div>
+      <div><div class="t1">Cartera Cripto Meridia</div><div class="t2">${COINS.filter(c=>S.cripto[c.id]?.qty>0).length} activos · ${LIVE?'precio real de mercado':'mercado simulado'}</div></div>
+      <div class="amt"><div class="b">${eur(holdVal())}</div>
+      <div class="s ${holdVal()>=invTotal()?'up':'down'}" style="font-weight:700">${holdVal()>=invTotal()?'+':''}${eur(holdVal()-invTotal())}</div></div></div></div>
+
+    <h3 class="sec">Patrimonio total</h3>
+    <div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline">
+      <span style="font-size:13px;color:var(--mut)">Cuentas + ahorro + inversión</span>
+      <b style="font-size:20px">${eur(total)}</b></div>
+      <div style="height:8px;border-radius:8px;background:#eef2f1;margin-top:12px;overflow:hidden;display:flex">
+        <i style="background:#0b3d33;width:${S.cuenta.saldo/total*100}%"></i>
+        <i style="background:#2e8b74;width:${S.ahorro.saldo/total*100}%"></i>
+        <i style="background:#c8a24a;width:${holdVal()/total*100}%"></i></div>
+      <div style="display:flex;gap:14px;margin-top:10px;font-size:11px;color:var(--mut);flex-wrap:wrap">
+        <span>● Cuenta ${eur0(S.cuenta.saldo)}</span><span style="color:#2e8b74">● Ahorro ${eur0(S.ahorro.saldo)}</span><span style="color:#c8a24a">● Cripto ${eur0(holdVal())}</span></div>
+    </div>
+
+    <h3 class="sec">Últimos movimientos</h3>
+    <div class="lst">${ult.map(itHTML).join('')}</div>
+    <button class="btn out" style="margin:12px 0" onclick="go('mov')">Ver todos los movimientos</button>
+    <div class="note">Banco Meridia es una <b>simulación</b>. No es una entidad real y ningún importe tiene valor.</div>
+  </div>`;
+}
+function itHTML(m){
+  return `<div class="it" onclick="detMov(${m.id})">
+    <div class="ico">${EMO[m.cat]||'💳'}</div>
+    <div style="min-width:0"><div class="n">${esc(m.n)}</div><div class="d">${esc(m.c)} · ${fdate(m.f)}</div></div>
+    <div class="v ${m.imp>0?'pos':'neg'}">${m.imp>0?'+':''}${eur(m.imp)}</div></div>`;
+}
+function detMov(id){
+  const m=S.mov.find(x=>x.id===id); if(!m) return;
+  sheet('Detalle del movimiento',`
+    <div style="text-align:center;padding:14px 0 4px">
+      <div style="font-size:34px">${EMO[m.cat]||'💳'}</div>
+      <div style="font-size:30px;font-weight:800;margin-top:8px" class="${m.imp>0?'pos':''}">${m.imp>0?'+':''}${eur(m.imp)}</div>
+      <div style="font-size:14px;color:var(--mut);margin-top:4px">${esc(m.n)}</div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <div class="kv"><span>Concepto</span><span>${esc(m.c)}</span></div>
+      <div class="kv"><span>Fecha valor</span><span>${fdate(m.f)}</span></div>
+      <div class="kv"><span>Hora</span><span>${new Date(m.f).toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})}</span></div>
+      <div class="kv"><span>Categoría</span><span style="text-transform:capitalize">${m.cat}</span></div>
+      <div class="kv"><span>Cuenta cargo</span><span>${IBAN_MASK}</span></div>
+      <div class="kv"><span>Referencia</span><span>MRD${String(m.id).slice(-9)}</span></div>
+      <div class="kv"><span>Estado</span><span style="color:var(--pos)">Contabilizado</span></div>
+    </div>
+    <button class="btn out" style="margin-top:14px" onclick="toast('Justificante descargado (simulado)')">Descargar justificante PDF</button>
+    <button class="btn out" style="margin-top:10px" onclick="closeSheet()">Cerrar</button>`);
+}
+
+/* --- MOVIMIENTOS --- */
+let FILTRO='todos';
+function vMov(){
+  let L=S.mov;
+  if(FILTRO==='ing') L=L.filter(m=>m.imp>0);
+  if(FILTRO==='gas') L=L.filter(m=>m.imp<0);
+  L=L.slice(0,140);
+  let out='',last='';
+  L.forEach(m=>{ const d=fday(m.f); if(d!==last){ out+=`<div class="daydiv">${d}</div><div class="lst">`; if(last)out=out.replace(/<div class="daydiv">/, '</div><div class="daydiv">'); last=d; }
+    out+=itHTML(m); });
+  // agrupación simple
+  out=''; last='';
+  L.forEach((m,i)=>{ const d=fday(m.f);
+    if(d!==last){ if(last) out+='</div>'; out+=`<div class="daydiv">${d}</div><div class="lst">`; last=d; }
+    out+=itHTML(m); });
+  if(last) out+='</div>';
+
+  const mesIni=new Date(); mesIni.setDate(1); mesIni.setHours(0,0,0,0);
+  const mm=S.mov.filter(m=>new Date(m.f)>=mesIni);
+  const ing=mm.filter(m=>m.imp>0).reduce((a,m)=>a+m.imp,0);
+  const gas=-mm.filter(m=>m.imp<0).reduce((a,m)=>a+m.imp,0);
+
+  return `<div class="pg">
+    <div class="card"><div style="display:flex;gap:12px">
+      <div style="flex:1"><div style="font-size:11px;color:var(--mut);font-weight:700">INGRESOS ESTE MES</div><div style="font-size:19px;font-weight:800;color:var(--pos)">+${eur(ing)}</div></div>
+      <div style="flex:1"><div style="font-size:11px;color:var(--mut);font-weight:700">GASTOS ESTE MES</div><div style="font-size:19px;font-weight:800">-${eur(gas)}</div></div>
+    </div>${barrasMes()}</div>
+    <div class="tabs">
+      <button class="${FILTRO==='todos'?'on':''}" onclick="FILTRO='todos';render()">Todos</button>
+      <button class="${FILTRO==='ing'?'on':''}" onclick="FILTRO='ing';render()">Ingresos</button>
+      <button class="${FILTRO==='gas'?'on':''}" onclick="FILTRO='gas';render()">Gastos</button>
+    </div>
+    ${out}
+    <div class="note">Mostrando los ${L.length} movimientos más recientes de ${S.mov.length}.</div>
+  </div>`;
+}
+function barrasMes(){
+  const now=new Date(); let bars=[];
+  for(let i=5;i>=0;i--){ const d=new Date(now.getFullYear(),now.getMonth()-i,1), f=new Date(now.getFullYear(),now.getMonth()-i+1,1);
+    const g=-S.mov.filter(m=>{const x=new Date(m.f);return x>=d&&x<f&&m.imp<0}).reduce((a,m)=>a+m.imp,0);
+    bars.push({m:d.toLocaleDateString('es-ES',{month:'short'}).slice(0,3),g}); }
+  const mx=Math.max(...bars.map(b=>b.g),1);
+  return `<div style="margin-top:22px"><div style="font-size:11px;color:var(--mut);font-weight:700;margin-bottom:10px">GASTO MENSUAL</div>
+    <div class="barchart">${bars.map(b=>`<div style="height:${Math.max(8,b.g/mx*100)}%" title="${eur(b.g)}"><span>${b.m}</span></div>`).join('')}</div><div style="height:20px"></div></div>`;
+}
+
+/* --- ENVIAR DINERO --- */
+function vEnv(){
+  return `<div class="pg">
+    <h3 class="sec">Enviar y recibir</h3>
+    <div class="lst">
+      ${opRow('📲','Bizum','Envía al móvil en segundos','opBizum()')}
+      ${opRow('🏦','Transferencia','A otro banco por IBAN · SEPA','opTransfer()')}
+      ${opRow('🔁','Entre mis cuentas','Traspaso inmediato y sin comisión','opTraspaso()')}
+      ${opRow('🏧','Sacar dinero sin tarjeta','Código para cajero Meridia','opCajero()')}
+      ${opRow('📥','Solicitar dinero','Pide un Bizum a un contacto','opPedir()')}
+      ${opRow('🧾','Domiciliar un recibo','Añade un cargo periódico','opRecibo()')}
+    </div>
+    <h3 class="sec">Contactos frecuentes</h3>
+    <div class="lst">
+      ${['Laura M.|657 ** ** 12','Javi R.|622 ** ** 89','Marta G.|691 ** ** 04','Sergio P.|610 ** ** 77'].map(x=>{const[a,b]=x.split('|');
+      return `<div class="it" onclick="opBizum('${a}')"><div class="ico">${a[0]}</div><div><div class="n">${a}</div><div class="d">${b}</div></div>${I.chevSVG}</div>`}).join('')}
+    </div>
+    <h3 class="sec">Programadas</h3>
+    <div class="lst">
+      <div class="it"><div class="ico">🏠</div><div><div class="n">Alquiler vivienda</div><div class="d">Día 3 de cada mes · periódica</div></div><div class="v">-720,00 €</div></div>
+      <div class="it"><div class="ico">🐖</div><div><div class="n">Ahorro automático</div><div class="d">Día 29 de cada mes</div></div><div class="v">-250,00 €</div></div>
+    </div>
+    <div style="height:10px"></div>
+  </div>`;
+}
+const opRow=(e,n,d,fn)=>`<div class="it" onclick="${fn}"><div class="ico">${e}</div><div><div class="n">${n}</div><div class="d">${d}</div></div>${I.chevSVG}</div>`;
+
+function amountField(id='amt'){ return `<label class="f">Importe</label>
+  <input class="inp amtin" id="${id}" type="number" inputmode="decimal" placeholder="0,00" step="0.01">
+  <div class="chips">${[10,20,50,100,250].map(v=>`<button onclick="document.getElementById('${id}').value=${v}">${v} €</button>`).join('')}</div>`; }
+const val=id=>parseFloat((document.getElementById(id)||{}).value||0)||0;
+
+function opBizum(pre){
+  sheet('Bizum',`
+    <label class="f">Destinatario</label>
+    <input class="inp" id="bz" placeholder="Nombre o teléfono" value="${pre?esc(pre):''}">
+    <div class="chips">${['Laura M.','Javi R.','Marta G.','Sergio P.'].map(n=>`<button onclick="document.getElementById('bz').value='${n}'">${n}</button>`).join('')}</div>
+    ${amountField('bzA')}
+    <label class="f">Concepto</label>
+    <input class="inp" id="bzC" placeholder="Cena, regalo, alquiler…">
+    <div class="card" style="margin-top:16px"><div class="kv"><span>Cuenta de cargo</span><span>${IBAN_MASK}</span></div>
+      <div class="kv"><span>Disponible</span><span>${eur(S.cuenta.saldo)}</span></div>
+      <div class="kv"><span>Comisión</span><span style="color:var(--pos)">0,00 €</span></div>
+      <div class="kv"><span>Recepción</span><span>Inmediata</span></div></div>
+    <button class="btn" style="margin-top:16px" onclick="doBizum()">Continuar</button>
+    <div class="note">Límite Bizum: 500 € por operación · 1.000 €/día</div>`);
+}
+function doBizum(){
+  const d=document.getElementById('bz').value.trim(), a=val('bzA'), c=document.getElementById('bzC').value.trim()||'Bizum';
+  if(!d) return toast('Indica un destinatario');
+  if(a<=0) return toast('Introduce un importe válido');
+  if(a>500) return toast('Máximo 500 € por Bizum');
+  if(a>S.cuenta.saldo) return toast('Saldo insuficiente');
+  closeSheet();
+  confirmOp({titulo:'Confirmar Bizum',detalle:`Vas a enviar a <b>${esc(d)}</b><br>Concepto: ${esc(c)}`,importe:a,onOk:()=>{
+    addMov('Bizum enviado a '+d,'Bizum · '+c,-a,'bizum'); render();
+    success('Bizum enviado',`${eur(a)} enviados a ${esc(d)}`);
+  }});
+}
+function opTransfer(){
+  sheet('Transferencia SEPA',`
+    <label class="f">IBAN del beneficiario</label>
+    <input class="inp" id="tvI" placeholder="ES00 0000 0000 00 0000 0000">
+    <label class="f">Titular</label><input class="inp" id="tvT" placeholder="Nombre y apellidos">
+    ${amountField('tvA')}
+    <label class="f">Concepto</label><input class="inp" id="tvC" placeholder="Concepto de la transferencia">
+    <label class="f">Tipo de envío</label>
+    <select class="inp" id="tvTipo"><option>Estándar · 0,00 € (1 día hábil)</option><option>Inmediata · 0,60 € (segundos)</option></select>
+    <div class="card" style="margin-top:16px"><div class="kv"><span>Cuenta de cargo</span><span>${IBAN_MASK}</span></div>
+      <div class="kv"><span>Disponible</span><span>${eur(S.cuenta.saldo)}</span></div></div>
+    <button class="btn" style="margin-top:16px" onclick="doTransfer()">Continuar</button>`);
+}
+function doTransfer(){
+  const i=document.getElementById('tvI').value.trim(), t=document.getElementById('tvT').value.trim(), a=val('tvA');
+  const c=document.getElementById('tvC').value.trim()||'Transferencia';
+  const inm=document.getElementById('tvTipo').selectedIndex===1;
+  if(i.replace(/\s/g,'').length<10) return toast('IBAN no válido');
+  if(!t) return toast('Indica el titular');
+  if(a<=0) return toast('Importe no válido');
+  const tot=a+(inm?0.6:0);
+  if(tot>S.cuenta.saldo) return toast('Saldo insuficiente');
+  closeSheet();
+  confirmOp({titulo:'Confirmar transferencia',detalle:`A <b>${esc(t)}</b><br>${esc(i)}<br>${inm?'Envío inmediato (0,60 € comisión)':'Envío estándar sin comisión'}`,importe:a,onOk:()=>{
+    addMov('Transferencia a '+t,c,-a,'transfer');
+    if(inm) addMov('Comisión transferencia inmediata','Comisión',-0.6,'transfer');
+    render(); success('Transferencia realizada',`${eur(a)} enviados a ${esc(t)}`);
+  }});
+}
+function opTraspaso(){
+  sheet('Entre mis cuentas',`
+    <label class="f">Desde</label>
+    <select class="inp" id="trF"><option>Cuenta Nómina · ${eur(S.cuenta.saldo)}</option><option>Cuenta Ahorro · ${eur(S.ahorro.saldo)}</option></select>
+    <label class="f">Hacia</label>
+    <select class="inp" id="trT"><option>Cuenta Ahorro (${S.ahorro.tae}% TAE)</option><option>Cuenta Nómina</option></select>
+    ${amountField('trA')}
+    <div class="card" style="margin-top:16px"><div class="kv"><span>Comisión</span><span style="color:var(--pos)">0,00 €</span></div>
+    <div class="kv"><span>Disponibilidad</span><span>Inmediata</span></div></div>
+    <button class="btn" style="margin-top:16px" onclick="doTraspaso()">Traspasar</button>`);
+}
+function doTraspaso(){
+  const from=document.getElementById('trF').selectedIndex, a=val('trA');
+  if(a<=0) return toast('Importe no válido');
+  const saldo = from===0?S.cuenta.saldo:S.ahorro.saldo;
+  if(a>saldo) return toast('Saldo insuficiente');
+  closeSheet();
+  confirmOp({titulo:'Confirmar traspaso',detalle:from===0?'De Cuenta Nómina a Cuenta Ahorro':'De Cuenta Ahorro a Cuenta Nómina',importe:a,onOk:()=>{
+    if(from===0){ addMov('Traspaso a Cuenta Ahorro','Traspaso entre cuentas',-a,'ahorro'); S.ahorro.saldo=+(S.ahorro.saldo+a).toFixed(2); }
+    else { addMov('Traspaso desde Cuenta Ahorro','Traspaso entre cuentas',a,'ahorro'); S.ahorro.saldo=+(S.ahorro.saldo-a).toFixed(2); }
+    save(); render(); success('Traspaso completado',`${eur(a)} movidos correctamente`);
+  }});
+}
+function opCajero(){
+  sheet('Sacar dinero sin tarjeta',`
+    <div class="chips" style="margin-top:8px">${[20,40,50,100,150,200].map(v=>`<button onclick="document.querySelectorAll('#shBody .chips button').forEach(b=>b.classList.remove('on'));this.classList.add('on');document.getElementById('cjA').value=${v}">${v} €</button>`).join('')}</div>
+    <label class="f">Importe a retirar</label>
+    <input class="inp amtin" id="cjA" type="number" placeholder="0,00">
+    <div class="card" style="margin-top:16px"><div class="kv"><span>Cajeros Meridia</span><span>Sin comisión</span></div>
+      <div class="kv"><span>Validez del código</span><span>30 minutos</span></div>
+      <div class="kv"><span>Disponible</span><span>${eur(S.cuenta.saldo)}</span></div></div>
+    <button class="btn" style="margin-top:16px" onclick="doCajero()">Generar código</button>`);
+}
+function doCajero(){
+  const a=val('cjA');
+  if(a<20||a%10!==0) return toast('Múltiplos de 10 € (mín. 20 €)');
+  if(a>S.cuenta.saldo) return toast('Saldo insuficiente');
+  closeSheet();
+  confirmOp({titulo:'Retirada en cajero',detalle:'Se generará un código de un solo uso para cualquier cajero Meridia.',importe:a,onOk:()=>{
+    const code=String(Math.floor(100000+Math.random()*899999));
+    addMov('Retirada efectivo cajero Meridia','Cajero sin tarjeta',-a,'cajero'); render();
+    sheet('Código de retirada',`
+      <div class="note" style="margin:0 0 14px">Introduce este código en cualquier cajero Meridia</div>
+      <div class="atm-code">${code}</div>
+      <div class="card" style="margin-top:16px"><div class="kv"><span>Importe</span><span>${eur(a)}</span></div>
+      <div class="kv"><span>Caduca</span><span>${new Date(Date.now()+18e5).toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})}</span></div>
+      <div class="kv"><span>Cuenta</span><span>${IBAN_MASK}</span></div></div>
+      <button class="btn" style="margin-top:16px" onclick="closeSheet()">Hecho</button>`);
+  }});
+}
+function opPedir(){
+  sheet('Solicitar dinero',`
+    <label class="f">A quién</label><input class="inp" id="pdN" placeholder="Nombre o teléfono">
+    ${amountField('pdA')}
+    <label class="f">Motivo</label><input class="inp" id="pdC" placeholder="Cena del sábado…">
+    <button class="btn" style="margin-top:18px" onclick="doPedir()">Enviar solicitud</button>`);
+}
+function doPedir(){
+  const n=document.getElementById('pdN').value.trim(), a=val('pdA');
+  if(!n||a<=0) return toast('Completa los datos');
+  closeSheet(); success('Solicitud enviada',`Has pedido ${eur(a)} a ${esc(n)}`);
+}
+function opRecibo(){
+  sheet('Domiciliar recibo',`
+    <label class="f">Emisor</label><input class="inp" id="rcN" placeholder="Ej. Endesa, Vodafone…">
+    <label class="f">Importe estimado</label><input class="inp" id="rcA" type="number" placeholder="0,00">
+    <label class="f">Periodicidad</label><select class="inp"><option>Mensual</option><option>Bimestral</option><option>Trimestral</option><option>Anual</option></select>
+    <button class="btn" style="margin-top:18px" onclick="doRecibo()">Domiciliar</button>`);
+}
+function doRecibo(){
+  const n=document.getElementById('rcN').value.trim(); if(!n) return toast('Indica el emisor');
+  closeSheet(); success('Recibo domiciliado',`${esc(n)} cargará en ${IBAN_MASK}`);
+}
+
+/* --- INVERSIÓN / BROKER --- */
+let INVTAB='cartera';
+function vInv(){
+  const v=holdVal(), inv=invTotal(), pl=v-inv, plp=inv?pl/inv*100:0;
+  return `<div class="pg">
+    <div class="big">
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <div class="lbl">Valor de la cartera</div>
+        <div class="live" style="color:rgba(255,255,255,.65)"><i style="background:${LIVE?'#2ecc9b':'#e2c078'}"></i>${LIVE?'Precios reales en directo':'Mercado simulado'}</div>
+      </div>
+      <div class="val">${eur(v)}</div>
+      <div style="font-size:14px;font-weight:700;color:${pl>=0?'#6ee7b7':'#ff9b93'};margin-top:2px">
+        ${pl>=0?'▲ +':'▼ '}${eur(pl)} (${plp>=0?'+':''}${plp.toFixed(2)}%)</div>
+      <div class="iban" style="letter-spacing:.3px">Invertido: ${eur(inv)} · Efectivo disponible: ${eur(S.cuenta.saldo)}</div>
+    </div>
+    <div class="tabs" style="margin-top:14px">
+      <button class="${INVTAB==='cartera'?'on':''}" onclick="INVTAB='cartera';render()">Mi cartera</button>
+      <button class="${INVTAB==='mercado'?'on':''}" onclick="INVTAB='mercado';render()">Mercado</button>
+      <button class="${INVTAB==='ordenes'?'on':''}" onclick="INVTAB='ordenes';render()">Órdenes</button>
+    </div>
+    ${INVTAB==='cartera'?cartera():INVTAB==='mercado'?mercado():ordenes()}
+    <div class="note">Simulación con cotización real de mercado. Tus operaciones <b>no</b> afectan al mercado ni implican dinero real.</div>
+  </div>`;
+}
+function cartera(){
+  const rows=COINS.filter(c=>(S.cripto[c.id]?.qty||0)>0).map(c=>{
+    const h=S.cripto[c.id], v=h.qty*px(c.id), pl=v-h.invertido;
+    return `<div class="crow" onclick="verCoin('${c.id}')">
+      <div class="cico" style="background:${c.c}">${c.s.slice(0,3)}</div>
+      <div style="min-width:0"><div class="n" style="font-weight:600;font-size:14px">${c.n}</div>
+        <div class="d" style="font-size:11.5px;color:var(--mut)">${h.qty.toLocaleString('es-ES',{maximumFractionDigits:6})} ${c.s}</div></div>
+      <div style="margin-left:auto;text-align:right">
+        <div style="font-weight:700;font-variant-numeric:tabular-nums">${eur(v)}</div>
+        <div class="chg ${pl>=0?'up':'down'}">${pl>=0?'+':''}${eur(pl)}</div></div></div>`;
+  }).join('');
+  return `<div class="lst">${rows||'<div style="padding:26px;text-align:center;color:var(--mut);font-size:14px">Aún no tienes criptomonedas</div>'}</div>
+    <button class="btn gold" style="margin-top:14px" onclick="INVTAB='mercado';render()">Comprar criptomonedas</button>`;
+}
+function mercado(){
+  return `<div class="lst">${COINS.map(c=>{
+    const p=px(c.id), ch=PX[c.id]?.ch||0;
+    return `<div class="crow" onclick="verCoin('${c.id}')">
+      <div class="cico" style="background:${c.c}">${c.s.slice(0,3)}</div>
+      <div><div style="font-weight:600;font-size:14px">${c.n}</div><div style="font-size:11.5px;color:var(--mut)">${c.s}</div></div>
+      ${spark(c)}
+      <div style="text-align:right;margin-left:auto">
+        <div style="font-weight:700;font-variant-numeric:tabular-nums">${p>=1?NF.format(p):p.toFixed(4)} €</div>
+        <div class="chg ${ch>=0?'up':'down'}">${ch>=0?'+':''}${ch.toFixed(2)}%</div></div></div>`;
+  }).join('')}</div>`;
+}
+function spark(c){
+  const h=HIST[c.id]||[]; if(h.length<3) return '<div class="spark"></div>';
+  const mn=Math.min(...h),mx=Math.max(...h),r=(mx-mn)||1;
+  const pts=h.map((v,i)=>`${i/(h.length-1)*54+1},${24-((v-mn)/r*20)}`).join(' ');
+  const up=h[h.length-1]>=h[0];
+  return `<svg class="spark" viewBox="0 0 56 26"><polyline points="${pts}" fill="none" stroke="${up?'#12805c':'#c2453c'}" stroke-width="1.8" stroke-linejoin="round"/></svg>`;
+}
+function ordenes(){
+  if(!S.ordenes.length) return `<div class="lst"><div style="padding:26px;text-align:center;color:var(--mut);font-size:14px">Sin órdenes todavía</div></div>`;
+  return `<div class="lst">${S.ordenes.slice(0,40).map(o=>`
+    <div class="it"><div class="ico" style="background:${o.t==='C'?'#e6f5ef':'#fdeceb'}">${o.t==='C'?'🟢':'🔴'}</div>
+    <div><div class="n">${o.t==='C'?'Compra':'Venta'} ${o.s}</div><div class="d">${o.qty} ${o.s} · ${fdate(o.f)} · ejecutada</div></div>
+    <div class="v">${o.t==='C'?'-':'+'}${eur(o.eur)}</div></div>`).join('')}</div>`;
+}
+function verCoin(id){
+  const c=COINS.find(x=>x.id===id), h=S.cripto[id]||{qty:0,invertido:0}, p=px(id), ch=PX[id]?.ch||0;
+  const v=h.qty*p, pl=v-h.invertido;
+  const hist=HIST[id]||[]; const mn=Math.min(...hist),mx=Math.max(...hist),r=(mx-mn)||1;
+  const pts=hist.map((x,i)=>`${i/(Math.max(1,hist.length-1))*300},${100-((x-mn)/r*88)-6}`).join(' ');
+  sheet(c.n+' ('+c.s+')',`
+    <div style="text-align:center;padding:6px 0 2px">
+      <div style="font-size:32px;font-weight:800;font-variant-numeric:tabular-nums">${p>=1?NF.format(p):p.toFixed(4)} €</div>
+      <div class="chg ${ch>=0?'up':'down'}" style="font-size:14px">${ch>=0?'▲ +':'▼ '}${ch.toFixed(2)}% (24h)</div>
+      <div class="live" style="justify-content:center;margin-top:6px"><i style="background:${LIVE?'#2ecc9b':'#e2c078'}"></i>${LIVE?'Cotización real de mercado':'Cotización simulada'}</div>
+    </div>
+    <div class="card" style="padding:10px 8px">
+      <svg viewBox="0 0 300 100" style="width:100%;height:110px">
+        <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c.c}" stop-opacity=".28"/><stop offset="1" stop-color="${c.c}" stop-opacity="0"/></linearGradient></defs>
+        <polygon points="0,100 ${pts} 300,100" fill="url(#g1)"/>
+        <polyline points="${pts}" fill="none" stroke="${c.c}" stroke-width="2.2" stroke-linejoin="round"/>
+      </svg></div>
+    <div class="card"><div class="kv"><span>Tienes</span><span>${h.qty.toLocaleString('es-ES',{maximumFractionDigits:8})} ${c.s}</span></div>
+      <div class="kv"><span>Valor actual</span><span>${eur(v)}</span></div>
+      <div class="kv"><span>Invertido</span><span>${eur(h.invertido)}</span></div>
+      <div class="kv"><span>Resultado</span><span class="${pl>=0?'up':'down'}">${pl>=0?'+':''}${eur(pl)}</span></div>
+      <div class="kv"><span>Efectivo disponible</span><span>${eur(S.cuenta.saldo)}</span></div></div>
+    <div style="display:flex;gap:10px;margin-top:16px">
+      <button class="btn red" onclick="opVender('${id}')" ${h.qty>0?'':'disabled'}>Vender</button>
+      <button class="btn" onclick="opComprar('${id}')">Comprar</button>
+    </div>`);
+}
+function opComprar(id){
+  const c=COINS.find(x=>x.id===id), p=px(id);
+  sheet('Comprar '+c.s,`
+    <div class="note" style="margin:0">1 ${c.s} = ${p>=1?NF.format(p):p.toFixed(4)} €</div>
+    ${amountField('cpA')}
+    <div id="cpPrev" class="card" style="margin-top:6px"><div class="kv"><span>Recibirás aprox.</span><span id="cpQ">0 ${c.s}</span></div>
+      <div class="kv"><span>Comisión (0,45%)</span><span id="cpF">0,00 €</span></div>
+      <div class="kv"><span>Total a cargar</span><span id="cpT">0,00 €</span></div>
+      <div class="kv"><span>Cuenta de cargo</span><span>${IBAN_MASK}</span></div></div>
+    <button class="btn gold" style="margin-top:16px" onclick="doComprar('${id}')">Comprar ${c.s}</button>
+    <div class="note">Operación simulada. No afecta al mercado real ni implica dinero real.</div>`);
+  const upd=()=>{ const a=val('cpA'), f=a*0.0045;
+    document.getElementById('cpQ').textContent=(a/p).toLocaleString('es-ES',{maximumFractionDigits:8})+' '+c.s;
+    document.getElementById('cpF').textContent=eur(f); document.getElementById('cpT').textContent=eur(a+f); };
+  document.getElementById('cpA').addEventListener('input',upd);
+  document.querySelectorAll('#shBody .chips button').forEach(b=>b.addEventListener('click',()=>setTimeout(upd,0)));
+}
+function doComprar(id){
+  const c=COINS.find(x=>x.id===id), p=px(id), a=val('cpA'), f=a*0.0045;
+  if(a<10) return toast('Importe mínimo 10 €');
+  if(a+f>S.cuenta.saldo) return toast('Saldo insuficiente');
+  closeSheet();
+  confirmOp({titulo:'Confirmar compra',detalle:`Compras <b>${(a/p).toLocaleString('es-ES',{maximumFractionDigits:8})} ${c.s}</b><br>a ${NF.format(p)} € · comisión ${eur(f)}`,importe:a+f,onOk:()=>{
+    const h=S.cripto[id]||(S.cripto[id]={qty:0,invertido:0});
+    h.qty+=a/p; h.invertido+=a;
+    S.ordenes.unshift({t:'C',s:c.s,qty:+(a/p).toFixed(8),eur:+(a+f).toFixed(2),f:new Date().toISOString()});
+    addMov('Compra '+c.s+' · Broker Meridia','Inversión cripto',-(a+f),'cripto');
+    render(); success('Compra ejecutada',`Has comprado ${(a/p).toLocaleString('es-ES',{maximumFractionDigits:6})} ${c.s}`);
+  }});
+}
+function opVender(id){
+  const c=COINS.find(x=>x.id===id), p=px(id), h=S.cripto[id];
+  sheet('Vender '+c.s,`
+    <div class="note" style="margin:0">Tienes ${h.qty.toLocaleString('es-ES',{maximumFractionDigits:8})} ${c.s} · ${eur(h.qty*p)}</div>
+    <label class="f">Importe a vender</label>
+    <input class="inp amtin" id="vnA" type="number" placeholder="0,00">
+    <div class="chips">${[25,50,75,100].map(q=>`<button onclick="document.getElementById('vnA').value=(${h.qty*p}*${q}/100).toFixed(2);document.getElementById('vnA').dispatchEvent(new Event('input'))">${q}%</button>`).join('')}</div>
+    <div class="card" style="margin-top:6px"><div class="kv"><span>Venderás</span><span id="vnQ">0 ${c.s}</span></div>
+      <div class="kv"><span>Comisión (0,45%)</span><span id="vnF">0,00 €</span></div>
+      <div class="kv"><span>Recibirás</span><span id="vnT">0,00 €</span></div></div>
+    <button class="btn red" style="margin-top:16px" onclick="doVender('${id}')">Vender ${c.s}</button>`);
+  const upd=()=>{ const a=val('vnA'), f=a*0.0045;
+    document.getElementById('vnQ').textContent=(a/p).toLocaleString('es-ES',{maximumFractionDigits:8})+' '+c.s;
+    document.getElementById('vnF').textContent=eur(f); document.getElementById('vnT').textContent=eur(Math.max(0,a-f)); };
+  document.getElementById('vnA').addEventListener('input',upd);
+}
+function doVender(id){
+  const c=COINS.find(x=>x.id===id), p=px(id), h=S.cripto[id], a=val('vnA'), f=a*0.0045;
+  if(a<=0) return toast('Importe no válido');
+  if(a/p>h.qty+1e-9) return toast('No tienes suficiente '+c.s);
+  closeSheet();
+  confirmOp({titulo:'Confirmar venta',detalle:`Vendes <b>${(a/p).toLocaleString('es-ES',{maximumFractionDigits:8})} ${c.s}</b><br>a ${NF.format(p)} € · comisión ${eur(f)}`,importe:a-f,onOk:()=>{
+    const prop=Math.min(1,(a/p)/h.qty);
+    h.invertido=+(h.invertido*(1-prop)).toFixed(2); h.qty=+(h.qty-a/p).toFixed(10); if(h.qty<1e-8)h.qty=0;
+    S.ordenes.unshift({t:'V',s:c.s,qty:+(a/p).toFixed(8),eur:+(a-f).toFixed(2),f:new Date().toISOString()});
+    addMov('Venta '+c.s+' · Broker Meridia','Inversión cripto',a-f,'cripto');
+    render(); success('Venta ejecutada',`${eur(a-f)} abonados en tu cuenta`);
+  }});
+}
+
+/* --- MÁS --- */
+function vMas(){
+  return `<div class="pg">
+    <h3 class="sec">Tus tarjetas</h3>
+    <div class="bankcard" onclick="verTarjeta()">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start">
+        <div class="chip"></div><div style="font-size:12px;letter-spacing:3px;font-weight:600">MERIDIA</div></div>
+      <div class="num">${S.tarjeta.num}</div>
+      <div class="ft"><div><div style="font-size:9px;opacity:.6">TITULAR</div>NICOLÁS CARLOS</div>
+        <div><div style="font-size:9px;opacity:.6">CADUCA</div>${S.tarjeta.cad}</div>
+        <div style="font-weight:800;font-size:15px;letter-spacing:1px">VISA</div></div>
+    </div>
+
+    <h3 class="sec">Ahorro e inversión</h3>
+    <div class="lst">
+      ${opRow('🐖','Cuenta Ahorro Meridia','2,15% TAE · sin comisiones · '+eur(S.ahorro.saldo),'opTraspaso()')}
+      ${opRow('₿','Broker de criptomonedas','Compra y vende con precio real',"go('inv')")}
+      ${opRow('🎯','Plan de ahorro por objetivos','Reserva dinero para tus metas',"contratar('Plan de ahorro por objetivos')")}
+      ${opRow('📈','Fondos indexados Meridia','Cartera gestionada desde 50 €/mes',"contratar('Fondos indexados Meridia')")}
+      ${opRow('🧓','Plan de pensiones','Fiscalidad ventajosa a largo plazo',"contratar('Plan de pensiones Meridia')")}
+    </div>
+
+    <h3 class="sec">Más productos a contratar</h3>
+    <div class="lst">
+      ${prodHTML('💳','Tarjeta Meridia Gold','Crédito hasta 5.000 €, seguro de viaje y 1% cashback en compras.','Sin cuota el 1er año')}
+      ${prodHTML('🏡','Hipoteca Meridia Fija','Desde 2,60% TIN a 30 años. Estudio sin compromiso.','Bonificable hasta 0,50%')}
+      ${prodHTML('🚗','Préstamo Coche','Hasta 40.000 € en 24 h. TAE desde 5,95%.','Respuesta inmediata')}
+      ${prodHTML('🛡️','Seguro de Hogar','Cobertura completa desde 12 €/mes.','2 meses gratis')}
+      ${prodHTML('✈️','Seguro de Viaje','Cancelación y asistencia mundial.','Contrátalo en 1 min')}
+    </div>
+
+    <h3 class="sec">Cuenta y seguridad</h3>
+    <div class="lst">
+      ${opRow('👤','Datos personales','Nicolás Carlos · DNI ****572K','datos()')}
+      ${opRow('🔐','Seguridad y acceso','Huella activada · clave de 6 dígitos',"toast('Huella y clave activas')")}
+      ${opRow('🧾','Extractos y documentos','Descarga tus extractos mensuales',"toast('Extracto descargado')")}
+      ${opRow('⚙️','Ajustes de la simulación','Cambia saldo, cripto o reinicia','ajustes()')}
+    </div>
+    <div class="note">Banco Meridia · Aplicación de demostración. Entidad ficticia, sin valor legal ni económico.</div>
+    <div style="height:14px"></div>
+  </div>`;
+}
+const prodHTML=(e,n,d,t)=>`<div class="prod"><div class="ico">${e}</div><div style="flex:1">
+  <div class="n">${n}</div><div class="d">${d}</div><div class="tag">${t}</div></div>
+  <button class="btn out" style="width:auto;padding:9px 14px;font-size:13px;align-self:center" onclick="contratar('${n}')">Contratar</button></div>`;
+
+function contratar(n){
+  sheet('Contratar producto',`
+    <div style="padding:6px 0"><div style="font-size:19px;font-weight:700">${esc(n)}</div>
+    <div style="font-size:13px;color:var(--mut);margin-top:6px;line-height:1.5">Producto de demostración. Al continuar simularás la contratación; no se firma nada real.</div></div>
+    <div class="card" style="margin-top:14px"><div class="kv"><span>Titular</span><span>Nicolás Carlos</span></div>
+      <div class="kv"><span>Cuenta asociada</span><span>${IBAN_MASK}</span></div>
+      <div class="kv"><span>Comisión de alta</span><span style="color:var(--pos)">0,00 €</span></div></div>
+    <label style="display:flex;gap:10px;align-items:flex-start;margin:16px 4px;font-size:12.5px;color:var(--mut)">
+      <input type="checkbox" id="ck" style="margin-top:2px;width:18px;height:18px"> Acepto las condiciones simuladas del producto</label>
+    <button class="btn" onclick="doContratar('${esc(n)}')">Continuar</button>`);
+}
+function doContratar(n){
+  if(!document.getElementById('ck').checked) return toast('Debes aceptar las condiciones');
+  closeSheet();
+  confirmOp({titulo:'Confirmar contratación',detalle:esc(n),onOk:()=>success('Producto contratado',esc(n)+' activo en tu perfil')});
+}
+function verTarjeta(){
+  const mesIni=new Date(); mesIni.setDate(1);
+  const g=-S.mov.filter(m=>new Date(m.f)>=mesIni&&m.imp<0&&['super','rest','compras','transporte','ocio'].includes(m.cat)).reduce((a,m)=>a+m.imp,0);
+  sheet('Visa Débito Meridia',`
+    <div class="bankcard" style="margin-top:6px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start"><div class="chip"></div><div style="font-size:12px;letter-spacing:3px">MERIDIA</div></div>
+      <div class="num">${S.tarjeta.num}</div>
+      <div class="ft"><div><div style="font-size:9px;opacity:.6">TITULAR</div>NICOLÁS CARLOS</div><div><div style="font-size:9px;opacity:.6">CADUCA</div>${S.tarjeta.cad}</div><div style="font-weight:800">VISA</div></div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <div class="kv"><span>Gastado este mes</span><span>${eur(g)}</span></div>
+      <div class="kv"><span>Límite diario compras</span><span>${eur(S.tarjeta.limite)}</span></div>
+      <div class="kv"><span>Pagos por móvil</span><span style="color:var(--pos)">Activado</span></div>
+      <div class="kv"><span>Compras online</span><span style="color:var(--pos)">Permitidas</span></div>
+      <div class="kv"><span>Uso en el extranjero</span><span style="color:var(--pos)">Permitido</span></div>
+    </div>
+    <button class="btn out" style="margin-top:14px" onclick="toast('PIN: ${Math.floor(1000+Math.random()*8999)} (simulado)')">Ver PIN</button>
+    <button class="btn out" style="margin-top:10px" onclick="toast('Tarjeta bloqueada temporalmente')">Bloquear temporalmente</button>
+    <button class="btn out" style="margin-top:10px" onclick="closeSheet()">Cerrar</button>`);
+}
+function datos(){
+  sheet('Datos personales',`<div class="card" style="margin-top:6px">
+    <div class="kv"><span>Nombre</span><span>Nicolás Carlos</span></div>
+    <div class="kv"><span>DNI</span><span>*****572K</span></div>
+    <div class="kv"><span>Teléfono</span><span>+34 6** ** 15 25</span></div>
+    <div class="kv"><span>Email</span><span>n.carlos@***.com</span></div>
+    <div class="kv"><span>Cliente desde</span><span>Marzo 2019</span></div>
+    <div class="kv"><span>Oficina</span><span>4105 · Meridia Digital</span></div></div>
+    <button class="btn out" style="margin-top:14px" onclick="closeSheet()">Cerrar</button>`);
+}
+function verIban(){
+  sheet('Datos de tu cuenta',`<div class="card" style="margin-top:6px">
+    <div class="kv"><span>Titular</span><span>Nicolás Carlos</span></div>
+    <div class="kv"><span>IBAN</span><span style="font-variant-numeric:tabular-nums">${IBAN}</span></div>
+    <div class="kv"><span>BIC/SWIFT</span><span>MERDESMMXXX</span></div>
+    <div class="kv"><span>Entidad</span><span>Banco Meridia S.A.</span></div></div>
+    <button class="btn" style="margin-top:14px" onclick="navigator.clipboard&&navigator.clipboard.writeText('${IBAN.replace(/\s/g,'')}');toast('IBAN copiado')">Copiar IBAN</button>
+    <button class="btn out" style="margin-top:10px" onclick="closeSheet()">Cerrar</button>`);
+}
+function ajustes(){
+  sheet('Ajustes de la simulación',`
+    <label class="f">Saldo de la cuenta nómina</label>
+    <input class="inp" id="ajS" type="number" value="${S.cuenta.saldo.toFixed(2)}">
+    <label class="f">Saldo de la cuenta ahorro</label>
+    <input class="inp" id="ajA" type="number" value="${S.ahorro.saldo.toFixed(2)}">
+    <h3 class="sec" style="margin-left:0">Posiciones cripto (cantidad)</h3>
+    ${COINS.map(c=>`<label class="f" style="margin-top:8px">${c.n} (${c.s})</label>
+      <input class="inp" id="aj_${c.id}" type="number" step="any" value="${(S.cripto[c.id]?.qty||0)}">`).join('')}
+    <button class="btn" style="margin-top:18px" onclick="guardarAjustes()">Guardar cambios</button>
+    <button class="btn out" style="margin-top:10px" onclick="if(confirm('¿Reiniciar toda la simulación con datos nuevos?'))reset()">Reiniciar simulación</button>
+    <button class="btn out" style="margin-top:10px" onclick="closeSheet()">Cerrar</button>`);
+}
+function guardarAjustes(){
+  S.cuenta.saldo=+(parseFloat(document.getElementById('ajS').value)||0).toFixed(2);
+  S.ahorro.saldo=+(parseFloat(document.getElementById('ajA').value)||0).toFixed(2);
+  COINS.forEach(c=>{ const q=parseFloat(document.getElementById('aj_'+c.id).value)||0;
+    const h=S.cripto[c.id]||(S.cripto[c.id]={qty:0,invertido:0});
+    if(q!==h.qty){ const medio = h.qty>0?h.invertido/h.qty:px(c.id); h.qty=q; h.invertido=+(q*medio).toFixed(2); } });
+  save(); closeSheet(); render(); toast('Ajustes guardados');
+}
+
+/* ---------- ICONOS ---------- */
+const I={
+  send:'<svg viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>',
+  phone:'<svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>',
+  atm:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h5"/></svg>',
+  copy:'<svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 012-2h10"/></svg>',
+  bank:'<svg viewBox="0 0 24 24"><path d="M3 10l9-6 9 6"/><path d="M5 10v9M12 10v9M19 10v9M3 21h18"/></svg>',
+  pig:'<svg viewBox="0 0 24 24"><path d="M4 12a7 7 0 017-7h3a7 7 0 016 4l2 1v4l-2 1-1 3h-3l-1-2H9l-1 2H5l-1-4z"/><circle cx="9" cy="11" r="1"/></svg>',
+  chart:'<svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg>',
+  card:'<svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg>',
+  grid:'<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>',
+  chevSVG:'<svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>'
+};
+
+/* ---------- ARRANQUE ---------- */
+(async function boot(){
+  let p=0; const iv=setInterval(()=>{ p=Math.min(100,p+8+Math.random()*10); $('#barfill').style.width=p+'%'; },110);
+  fetchPrices().then(()=>{
+    if(!HIST.bitcoin||HIST.bitcoin.length<5) seedHist();
+    // precio medio de compra realista: la cartera se abrió hace meses, con plusvalía
+    if(!S.crInit){
+      Object.keys(S.cripto).forEach(id=>{
+        const h=S.cripto[id];
+        h.invertido=+(h.qty*px(id)*(0.72+Math.random()*0.2)).toFixed(2);
+      });
+      S.crInit=true; save();
+    }
+    if(TAB==='inv'||TAB==='home') render();
+  });
+  setTimeout(()=>{ clearInterval(iv); $('#barfill').style.width='100%';
+    setTimeout(()=>{ $('#splash').classList.add('hide'); $('#lock').classList.remove('hide'); },320);
+  },2100);
+
+  const fp=$('#fp'), txt=$('#fptxt');
+  const unlock=()=>{
+    if(fp.classList.contains('scan')) return;
+    fp.classList.add('scan'); txt.textContent='Leyendo huella…';
+    if(navigator.vibrate) navigator.vibrate(15);
+    setTimeout(()=>{ fp.classList.remove('scan'); fp.classList.add('ok'); txt.textContent='Identidad verificada';
+      if(navigator.vibrate) navigator.vibrate([10,50,10]);
+      setTimeout(()=>{ $('#lock').classList.add('hide'); ['#hdr','#main','#nav'].forEach(s=>$(s).classList.remove('hide'));
+        const h=new Date().getHours();
+        document.querySelector('header .hi').textContent = h<6?'Buenas noches':h<13?'Buenos días':h<21?'Buenas tardes':'Buenas noches';
+        render(); },550);
+    },1300);
+  };
+  fp.addEventListener('click',unlock);
+  $('#lock').querySelector('.lock-alt').addEventListener('click',unlock);
+
+  setInterval(fetchPrices, 45000);
+  window.addEventListener('beforeunload',save);
+  if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(()=>{}); }
+})();
+</script>
+</body>
+</html>
